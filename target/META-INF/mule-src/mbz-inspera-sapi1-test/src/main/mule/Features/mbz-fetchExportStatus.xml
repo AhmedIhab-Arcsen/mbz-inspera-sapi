@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="mbz-fetchExportStatusFlow" doc:id="7e4e3583-788d-43ae-bf51-046c5500c762" >
+		<set-variable value="#[payload]" doc:name="Set Original Request Payload" doc:id="2b8c71ed-3fb2-4019-bea5-3ee326569cb8" variableName="originalRequestPayload" />
+		<set-variable value="#[attributes.uriParams.jobId]" doc:name="Set jobId" doc:id="eaf24fa2-bb6e-4c70-b659-f0af698befd3" variableName="jobId" />
+		<logger level="DEBUG" doc:name="Log Incoming Payload" doc:id="9b2c6f7b-7a2b-4464-8af6-861ebd47af0a" message="Transaction #[correlationId] - Incoming Payload: #[vars.originalRequestPayload]" />
+		<flow-ref doc:name="Invoke Access Token Flow" doc:id="c70637ae-f7b1-4371-9b89-463292f3b875" name="mbz-authenticationFlow" />
+		<logger level="DEBUG" doc:name="Log Access Token" doc:id="81aa7a76-88b9-496c-85de-e996fe732473" message="Transaction #[correlationId] " />
+		<set-variable value="#[payload]" doc:name="Access Token" doc:id="38061462-7806-4e48-bbd5-a8f2f80153b6" variableName="accessToken" />
+		<http:request method="GET" doc:name="Request" doc:id="9d385c55-5b1c-4cd7-beca-3bbb926612f0" config-ref="HTTP_Request_configuration" path="/api/v1/fileExport/status/{jobId}">
+			<http:body ><![CDATA[#[vars.originalRequestPayload]]]></http:body>
+			<http:headers ><![CDATA[#[{
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " ++ vars.accessToken
+            }]]]></http:headers>
+			<http:uri-params ><![CDATA[#[{
+	"jobId" : vars.jobId
+}]]]></http:uri-params>
+		</http:request>
+		<logger level="INFO" doc:name="Log CarPro Response" doc:id="9404b4d0-f037-4e8f-8738-1dce241c5e9b" message="Transaction #[correlationId] - Response from CarPro: #[payload]" />
+		<ee:transform doc:name="Transform Car Models Response" doc:id="464faa6a-81d3-4645-b27a-165a4b8a9322" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload
+]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Log Final Output" doc:id="0108d68a-df31-4555-9574-5180b661d922" message="Transaction #[correlationId] - Final Car Models response: #[payload]" />
+	</flow>
+</mule>

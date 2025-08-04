@@ -1,0 +1,18 @@
+%dw 2.0
+
+type auto_2b01c5db_0513_400f_be3c_02b7d89a279c_Input_Payload = {
+  firstName: String, 
+  lastName: String, 
+  externalUserIds: Array<{    externalUserId: String,     authType: String,     _?: Any  }>, 
+  password: String, 
+  orgUnitMemberships: String, 
+  globalReferenceId: String, 
+  externalId: String, 
+  organizationalUnits: Array<String>, 
+  authType: String, 
+  email: String, 
+  username: String, 
+  status: String, 
+  _?: Any
+}
+

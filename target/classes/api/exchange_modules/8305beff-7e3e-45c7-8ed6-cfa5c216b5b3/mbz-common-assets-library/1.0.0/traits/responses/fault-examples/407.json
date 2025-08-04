@@ -1,0 +1,10 @@
+{
+  "error": {
+    "errorCode": "407",
+    "errorDateTime": "2020-01-01T10:00:00",
+    "errorMessage": "Proxy Authentication Required: HTTP request from the client was correct, but access to the URL resource requires the prior use of a proxy server that needs some authentication which has not been provided.",
+    "errorDescription": "Help URL - https://eu1-status.mulesoft.com/",
+    "errorOriginalPayload": "{\"salutation\": \"ANFRA\",\"firstName\": \"Minnie\",\"lastName\": \"Mouse\"}",
+    "errorCorrelationId": "324a8ce0-bb91-11ea-985c-d46d6db2ac4c"
+  }
+}

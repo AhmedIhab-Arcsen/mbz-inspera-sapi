@@ -1,0 +1,215 @@
+#%RAML 1.0
+title: MBZ-Inspera-SAPI
+
+# The description field should have a description of the API. This would appear in the API specification published in exchange
+description: Inspera System API for working with candidates, tests and results.
+# The version field should contain the API version in major.minor version format prefixed with "v". For eg: v1.0, v3.9 etc
+version: v1.0
+
+# The mediaType should be application/json by default. But XML or other formats can be supported depending on the use case
+# mediaType: application/json
+
+# The protocol should always be HTTPS but can be HTTP when security requirements dictate this.
+protocols: [HTTPS]
+
+# The baseUri which forms the base part of the URL for all resources defined within the RAML. It comprises of a number of elements which can be configured as follows - 
+#     For API Type:
+#     Type                      API Type Identifier
+#     ---------------           ------------------
+#     Experience                e
+#     Process                   p
+#     System                    s
+#     For API Name:
+#     Use an API name identifier such as workday-api
+#     A final BaseURI may be: p-api-workday/{version}
+
+baseUri: https://host:port/s-api-MBZ-inspera/v1.0
+
+uses:
+  common-assets: /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-assets-library/1.0.0/mbz-common-assets-library.raml
+  common-datatypes: /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/mbz-common-data-types.raml
+
+
+
+#Common Security Model Applied - Client Enforcement
+# securedBy: 
+#   - common-assets.clientIdAuthSecurity
+
+types:
+  User: !include /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/libaries/InsperaSAPI/userDT.raml
+
+  Test: !include /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/libaries/InsperaSAPI/testDT.raml
+
+  OrderExport: !include  /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/libaries/InsperaSAPI/orderExportDT.raml
+
+  DeleteCandidateFromExam: !include /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/libaries/InsperaSAPI/deleteCandidateFromExamDT.raml
+
+  Authentication: !include /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/libaries/InsperaSAPI/authenticationDT.raml
+
+
+#Do NOT Remove the Health Check Endpoint
+/health-check:
+  displayName: Health Check
+  get:
+    responses:
+      200:
+          body:
+            application/json:
+              example: { "status" : "ok" }
+
+
+/Authentication:
+  displayName: /Authentication
+  description: Base resource for Authentication.
+  post:
+    is: [ common-assets.commonHeadersTrait, common-assets.commonErrorResponsesTrait ]
+    body:
+      application/x-www-form-urlencoded:
+        type: Authentication
+        example:
+          code: b7c3f3092ebcf992b4477800858e84e2
+          grant_type: authorization_code
+          client_id: mbzuai
+    responses:
+      200:
+        body:
+          application/json:
+            type: common-assets.statusResponseWithIDAndSuccess
+
+
+
+
+/User:
+  displayName: /User
+  description: Base resource for managing User creation.
+  post:
+    is: [ common-assets.commonHeadersTrait,common-assets.commonErrorResponsesTrait]
+    description: Process one user creation.
+    body:
+        application/json:
+          type: User
+          example: !include /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/examples/InsperaSAPI/user.raml
+    responses:
+        200:
+          body:
+            application/json: 
+              type: common-assets.statusResponseWithIDAndSuccess
+              example: !include /ExamplesResponse/user.raml
+
+/Test:
+  displayName: /Test
+  description: Base resource for managing Test creation.
+  post:
+    is: [ common-assets.commonHeadersTrait,common-assets.commonErrorResponsesTrait]
+    description: Process one test creation.
+    body:
+        application/json:
+          type: Test
+          example: !include /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/examples/InsperaSAPI/test.raml
+    responses:
+        200:
+          body:
+            application/json: 
+              type: common-assets.statusResponseWithIDAndSuccess  
+              example: !include /ExamplesResponse/test.raml
+
+
+/DeleteCandidateFromExam/{testId}:
+  displayName: /DeleteCandidateFromExam
+  description: Base resource for managing candidate deletion from exam.
+  uriParameters:
+    testId:
+      type: string
+      description: Unique identifier of the test 
+      example: _96164_1
+  delete:
+    is: [ common-assets.commonHeadersTrait, common-assets.commonErrorResponsesTrait ]
+    description: Process for candidate deletion from exam.
+    queryParameters:
+      isExternal:
+        type: boolean
+        description: Determine whether testId is external or internal arId. Defaults to false.
+        example: true
+        default: false
+      externalSystem:
+        type: string
+        description: Defined external system type. Defaults to API.
+        example: LTI
+        default: API
+    body:
+      application/json:
+        type: DeleteCandidateFromExam
+        example: !include /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/examples/InsperaSAPI/deleteCandidateFromExam.raml
+    responses:
+      200:
+        body:
+          application/json: 
+            type: common-assets.statusResponseWithIDAndSuccess
+            example: !include /ExamplesResponse/deleteCandidateFromTest.raml
+  
+
+
+/TestMetadata/{testId}:
+  displayName: /TestMetadata
+  description: Base resource for fetching test metadata.
+  uriParameters:
+    testId:
+      type: string
+      description: Unique identifier of the test 
+      example: _96164_1
+  get:
+    is: [ common-assets.commonHeadersTrait, common-assets.commonErrorResponsesTrait ]
+    description: Process for fetching test metadata.
+    queryParameters:
+      isExternal:
+        type: boolean
+        description: Determine whether testId is external or internal arId. Defaults to false.
+        example: true
+        default: false
+      externalSystem:
+        type: string
+        description: Defined external system type. Defaults to API.
+        example: LTI
+        default: API
+    responses:
+      200:
+        body:
+          application/json: 
+            type: common-assets.statusResponseWithIDAndSuccess
+            example: !include /ExamplesResponse/testMetadata.raml 
+  
+
+/OrderExport:
+  displayName: /OrderExport
+  description: Base resource for managing order export.
+  post:
+    is: [ common-assets.commonHeadersTrait,common-assets.commonErrorResponsesTrait]
+    description: Process one order export.
+    body:
+        application/json:
+          type: OrderExport
+          example: !include /exchange_modules/8305beff-7e3e-45c7-8ed6-cfa5c216b5b3/mbz-common-data-types/1.0.0/examples/InsperaSAPI/orderExport.raml
+    responses:
+        200:
+          body:
+            application/json: 
+              type: common-assets.statusResponseWithIDAndSuccess   
+              example: !include /ExamplesResponse/orderExport.raml
+
+
+/ExportStatus/{jobId}:
+  displayName: /ExportStatus
+  description: Base resource for fetching export status.
+  uriParameters:
+    jobId:
+      type: integer
+      description: Unique identifier of the jobId 
+      example: 2094285654
+  get:
+    is: [ common-assets.commonHeadersTrait, common-assets.commonErrorResponsesTrait ]
+    description: Process for fetching export status.
+    responses:
+      200:
+        body:
+          application/json: 
+            

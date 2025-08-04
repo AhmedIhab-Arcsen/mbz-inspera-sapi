@@ -1,0 +1,154 @@
+#%RAML 1.0 DataType
+type: object
+properties:
+  externalTestId:
+    type: string
+  title:
+    type: string
+  useShortPassword:
+    type: boolean
+  startTime:
+    type: datetime
+  endTime:
+    type: datetime
+  primaryEndTime:
+    type: datetime
+  testStartingWindowBeforeSec:
+    type: integer
+  testStartingWindowAfterSec:
+    type: integer
+  questionSetId:
+    type: integer
+  sourceTemplateId:
+    type: integer
+  keepCandidates:
+    type: boolean
+  duration:
+    type: integer
+  assessmentPathSettings:
+    type: object
+    properties:
+      isAssessmentPath:
+        type: boolean
+      parentId:
+        type: integer
+      gradingWeight:
+        type: integer
+      shortDescription:
+        type: string
+  externalSystem:
+    type: string
+  authenticationSystem:
+    type: string
+  subjectCode:
+    type: string
+  versionCode:
+    type: string
+  evaluationType:
+    type: string
+  timeframeCode:
+    type: string
+  institution:
+    type: string
+  gradingDueDate:
+    type: datetime
+  sessionId:
+    type: string
+  candidates:
+    type: array
+    items:
+      type: object
+      properties:
+        candidateId:
+          type: string
+        externalId:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        roomName:
+          type: string
+        building:
+          type: string
+        extraTimeMinutes:
+          type: integer
+        restrictedUntilDate:
+          type: datetime
+        deliveryDeadline:
+          type: datetime
+        individualStartTime:
+          type: datetime
+        individualTestDuration:
+          type: integer
+        committeeName:
+          type: string
+        removeRoomName:
+          type: boolean
+        removeBuildingName:
+          type: boolean
+        resultsSource:
+          type: object
+          properties:
+            userId:
+              type: integer
+            assessmentRunId:
+              type: integer
+        candidateCanPauseAndResume:
+          type: boolean
+        numberOfReplaysByCandidate:
+          type: integer
+        metadata:
+          type: array
+          items:
+            type: object
+            properties:
+              metadataId:
+                type: integer
+              valueText:
+                type: string
+        isHiddenFromCandidate:
+          type: boolean
+        individualPrimaryEndTime:
+          type: datetime
+  contributors:
+    type: array
+    items:
+      type: object
+      properties:
+        externalId:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        roomName:
+          type: string
+        buildingName:
+          type: string
+        sendNotification:
+          type: boolean
+        committeesName:
+          type: array
+          items: string
+        roles:
+          type: array
+          items: string
+  committees:
+    type: array
+    items:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+  variant:
+    type: string
+  organizationalUnits:
+    type: array
+    items: string

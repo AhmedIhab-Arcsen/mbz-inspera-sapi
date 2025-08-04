@@ -1,0 +1,10 @@
+{
+  "error": {
+    "errorCode": "404",
+    "errorDateTime": "2020-01-01T10:00:00",
+    "errorMessage": "Resource does not exist: The requested URI does not map to a resource.",
+    "errorDescription": "Help URL - https://eu1-status.mulesoft.com/",
+    "errorOriginalPayload": "{\"salutation\": \"ANFRA\",\"firstName\": \"Minnie\",\"lastName\": \"Mouse\"}",
+    "errorCorrelationId": "324a8ce0-bb91-11ea-985c-d46d6db2ac4c"
+  }
+}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mbz-user-test-suite.xml" />
+	<munit:test name="mbz-user-test-suite-mbz-success" doc:id="0250ff01-142c-479d-83c2-95b610999dcb" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="14d44198-59b8-470e-86ae-839a7a8fd6bf" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="51c2538e-4b05-4159-83a2-58f02d6e7a9d" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/json --- { Id: '123' }]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<set-payload value='#[output application/json --- {&#10;  "authType": "IMS_USERNAME_SECONDARY",&#10;  "externalId": "&lt;string&gt;",&#10;  "firstName": "&lt;demo&gt;",&#10;  "lastName": "&lt;demo&gt;",&#10;  "username": "&lt;demo&gt;",&#10;  "email": "&lt;string&gt;",&#10;  "orgUnitMemberships": "&lt;string&gt;",&#10;  "organizationalUnits": [&#10;    "&lt;string&gt;",&#10;    "&lt;string&gt;"&#10;  ],&#10;  "externalUserIds": [&#10;    {&#10;      "authType": "LTI",&#10;      "externalUserId": "&lt;string&gt;"&#10;    },&#10;    {&#10;      "authType": "IDPORTEN",&#10;      "externalUserId": "&lt;string&gt;"&#10;    }&#10;  ],&#10;  "password": "&lt;string&gt;",&#10;  "globalReferenceId": "&lt;string&gt;",&#10;  "status": "inactive"&#10;}]' doc:name="Set Payload" doc:id="ce31d8d2-3c30-4051-9f4e-75143af66e4a" />
+			<flow-ref doc:name="Flow-ref to mbz-userFlow" doc:id="6245e792-7786-4bed-ba4d-7d642117a1bf" name="mbz-userFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="1dcb04f5-8143-458b-a757-f2ffb6f5a139" is="#[MunitTools::equalTo({&#10;				Id: '123'&#10;			})]" expression="#[payload]" />
+		</munit:validation>
+	</munit:test>
+	
+	<munit:test name="mbz-user-test-suite-mbz-failure" doc:id="e9c238aa-8e2f-4b34-b0dc-8a6006477e02" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="dca419fa-f584-4ac4-b545-f3e7424204b9" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="51c2538e-4b05-4159-83a2-58f02d6e7a9d" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="bf87229a-5a06-494c-9bd1-27edb2467c63">
+				<munit:attributes value="#[{ method : 'GET', queryParams : { offset : '0', limit : '-1'}}]" />
+			</munit:set-event>
+			<try doc:name="Try" doc:id="6ead1fd2-bc56-4550-8d85-cf183d8c1cda" >
+				<flow-ref doc:name="Flow-ref to mbz-userFlow" doc:id="716d1b13-3eef-4793-8ab4-4ac1c6eac663" name="mbz-userFlow" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="4032bdd9-c896-4f44-bd01-851fe8e73849" >
+						<logger level="INFO" doc:name="Logger" doc:id="ee103c64-c987-4ef6-8017-c0bbbe7659cd" message="continue..." />
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:name="Assert that" doc:id="ed4d3b5e-2eda-4fa5-b540-1abf18e903fc" expression="#[payload.error.errorCode]" is="#[MunitTools::equalTo('METHOD_NOT_ALLOWED')]" />
+		</munit:validation>
+	</munit:test>
+
+</mule>

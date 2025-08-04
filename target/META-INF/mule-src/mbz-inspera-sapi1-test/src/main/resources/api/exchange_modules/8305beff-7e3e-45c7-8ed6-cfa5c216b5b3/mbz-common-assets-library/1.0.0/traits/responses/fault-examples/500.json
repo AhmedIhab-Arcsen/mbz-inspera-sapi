@@ -1,0 +1,10 @@
+{
+  "error": {
+    "errorCode": "500",
+    "errorDateTime": "2020-01-01T10:00:00",
+    "errorMessage": "Internal Server Error: A server-side exception occurred that prevented the system from correctly returning the result. Refer to the error details response to identify exception details.",
+    "errorDescription": "Help URL - https://eu1-status.mulesoft.com/",
+    "errorOriginalPayload": "{\"salutation\": \"ANFRA\",\"firstName\": \"Minnie\",\"lastName\": \"Mouse\"}",
+    "errorCorrelationId": "324a8ce0-bb91-11ea-985c-d46d6db2ac4c"
+  }
+}

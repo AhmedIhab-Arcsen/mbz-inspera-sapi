@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mbz-orderExport-test-suite.xml" />
+	<munit:test name="mbz-orderExport-test-suite-mbz-success" doc:id="e76bbfdc-96dc-4eca-9086-0e1bd79e2d00" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="b8095bb1-105c-495d-b0c6-fa48d515050b" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="986a0b48-7d66-480a-8726-b3231b1affe2" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/json --- { Id: '123' }]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<set-payload value='#[output application/json --- {&#10;    "parameters":     {&#10;        "skipAutoscores": false,&#10;        "assessmentRunId": 381087608&#10;    },&#10;    "resourceType": "AllResults",&#10;    "expiryPeriod": 3600&#10;}]' doc:name="Set Payload" doc:id="eaf51589-436d-47cd-ad14-4238798938e3" />
+			<flow-ref doc:name="Flow-ref to mbz-orderExportFlow" doc:id="600c353d-502a-4b61-8327-427988c0bf8c" name="mbz-orderExportFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="6e552a33-214b-4fb2-9bdc-a5171b4422bb" is="#[MunitTools::equalTo({&#10;				Id: '123'&#10;			})]" expression="#[payload]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="mbz-orderExport-test-suite-mbz-failure" doc:id="036f788f-2a47-4db8-aef6-c58bad731bde" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="fd97c149-d899-45fe-baca-90168bba71ec" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="986a0b48-7d66-480a-8726-b3231b1affe2" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="a381bbb2-e4cb-4ccc-acfa-f92fde36e6f8">
+				<munit:attributes value="#[{ method : 'GET', queryParams : { offset : '0', limit : '-1'}}]" />
+			</munit:set-event>
+			<try doc:name="Try" doc:id="37d4cc85-a3d0-443d-993f-a306610547bd" >
+				<flow-ref doc:name="Flow-ref to mbz-orderExportFlow" doc:id="e4566c05-a400-4c6d-ab05-76b8d64d540b" name="mbz-orderExportFlow" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="a8330794-8176-4ae6-8da3-79e9a2cd21e4" >
+						<logger level="INFO" doc:name="Logger" doc:id="5c7ecf82-17ce-4e3f-bdee-986089f99c33" message="continue..." />
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="25380e03-bd12-48ad-a237-5079da47d70b" expression="#[payload.error.errorCode]" is="#[MunitTools::equalTo('METHOD_NOT_ALLOWED')]" />
+		</munit:validation>
+	</munit:test>
+
+</mule>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="   http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd   http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd   http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mbz-DeleteCandidateFromExam-test-failure.xml"/>
+	<munit:test description="Test" doc:id="ac79cd92-9138-4dac-a956-64a59e7979e6" name="mbz-DeleteCandidateFromExam-test-suite-mbz-failure">
+		<munit:behavior>
+			<munit-tools:mock-when doc:id="5dddb073-174b-45d4-8225-cc1062406f1d" doc:name="Mock when" processor="http:request">
+				<munit-tools:with-attributes>
+					<munit-tools:with-attribute attributeName="doc:id" whereValue="11870a8c-c7de-414a-9c38-de7e14d4097d"/>
+				</munit-tools:with-attributes>
+				<munit-tools:then-return>
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED"/>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<munit:set-event doc:id="5d3e274c-23ed-42e7-ae9e-e83a7ea12e64" doc:name="Set Event">
+				<munit:attributes value="#[{ method : 'GET', queryParams : { offset : '0', limit : '-1'}}]"/>
+			</munit:set-event>
+			<try doc:id="1f80d6ca-f19d-4c5d-ab6d-64e7a0088c81" doc:name="Try">
+				<flow-ref doc:id="ea608879-c1f9-4be2-9902-bb58c2240714" doc:name="Flow-ref to mbz-DeleteCandidateFromExamFlow" name="mbz-DeleteCandidateFromExamFlow"/>
+				<error-handler>
+					<on-error-continue doc:id="8835bce9-9d53-4942-a117-6d35ba6f4bc4" doc:name="On Error Continue" enableNotifications="true" logException="true">
+						<logger doc:id="7dd83230-13f8-43f1-bdd0-a623631a9327" doc:name="Logger" level="INFO" message="continue..."/>
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:id="527e3630-ab37-4cb0-b8d1-03d700e0e480" doc:name="Assert that" expression="#[payload.error.errorCode]" is="#[MunitTools::equalTo('METHOD_NOT_ALLOWED')]"/>
+		</munit:validation>
+	</munit:test>
+
+</mule>

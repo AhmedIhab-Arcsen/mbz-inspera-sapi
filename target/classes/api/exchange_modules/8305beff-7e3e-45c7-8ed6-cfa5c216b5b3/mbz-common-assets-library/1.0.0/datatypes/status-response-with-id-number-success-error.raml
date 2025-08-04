@@ -1,0 +1,15 @@
+#%RAML 1.0 DataType
+type: object
+properties:
+  id:
+    type: string
+    required: false
+  number:
+    type: string
+    required: false
+  success: 
+    type: boolean
+    required: false
+  error: 
+    type: !include status-response-with-error.raml
+    required: false

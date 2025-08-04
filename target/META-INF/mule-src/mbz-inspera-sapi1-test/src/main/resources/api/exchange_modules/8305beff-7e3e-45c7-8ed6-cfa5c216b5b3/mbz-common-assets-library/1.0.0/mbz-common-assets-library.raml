@@ -1,0 +1,51 @@
+#%RAML 1.0 Library
+
+securitySchemes:
+  basicAuth: !include security/basic-auth.raml
+  clientIdAuthSecurity: !include security/client-id-enforcement.raml
+
+traits:
+  getSingleItemTrait: !include traits/get-single-item-trait.raml
+  postSingleItemTrait: !include traits/post-single-item-trait.raml
+  putSingleItemTrait: !include traits/put-single-item-trait.raml
+  deleteSingleItemTrait: !include traits/delete-single-item-trait.raml
+  patchSingleItemTrait: !include traits/patch-single-item-trait.raml
+  
+  getCollectionTrait: !include traits/get-collection-trait.raml
+  postCollectionTrait: !include traits/post-collection-trait.raml
+  patchCollectionTrait: !include traits/patch-collection-trait.raml
+
+  getCollectionTraitwith202: !include traits/get-collection-trait-with202.raml
+  postCollectionTraitwith201item: !include traits/post-collection-trait-with201-item.raml
+  deleteSingleItemTraitwith200: !include traits/delete-single-item-trait-with200.raml
+
+  uploadFileTrait: !include traits/upload-file.raml
+
+  updateSinceFilterParams: !include traits/update-since-filter-params.raml
+
+  commonErrorResponsesTrait:  !include traits/common-error-responses.raml
+  commonHeadersTrait:  !include traits/common-headers.raml
+  pageableTrait: !include traits/pageable.raml
+  rateLimited200Trait:  !include traits/rate-limited-200.raml
+  rateLimited201Trait:  !include traits/rate-limited-201.raml
+  sortableTrait: !include traits/sortable.raml
+
+  clientIdSalesforceAuthSecurityTrait: !include security/client-id-enforcement-salesforce-credentials.raml
+  clientIdSalesforceAuthJwtTrait: !include security/client-id-enforcement-salesforce-cred-and-jwt.raml
+  salesforceCredentialsTrait: !include security/salesforce-credentials.raml
+  salesforceCredentialsTraitJwtBasicauth: !include security/salesforce-credentials-jwt-vs-basicauth.raml
+  oauthTokenSecurityTrait: !include security/oauth-token.raml
+
+
+types:
+  statusResponse: !include datatypes/status-response.raml
+  statusResponseWithID: !include datatypes/status-response-with-id.raml
+  statusResponseWithError: !include datatypes/status-response-with-id-error.raml
+  statusResponseWithIDAndNumber: !include datatypes/status-response-with-id-number.raml
+  statusResponseWithIDAndSuccess: !include datatypes/status-response-with-id-success.raml
+  statusResponseWithIDNumberError: !include datatypes/status-response-with-id-number-error.raml
+  statusResponseWithIDNumberSuccessError: !include datatypes/status-response-with-id-number-success-error.raml
+
+  apiStatusResponse: !include datatypes/templates/api-status-response.raml
+  common-response: !include types/common-response-format.raml
+  common-response-dynamic: !include types/common-response-format-dynamic-data.raml

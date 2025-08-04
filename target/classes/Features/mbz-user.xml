@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="mbz-userFlow" doc:id="2b01c5db-0513-400f-be3c-02b7d89a279c" >
+		<set-variable value="#[payload]" doc:name="Set Original Request Payload" doc:id="c9f6098c-b295-457b-b894-886de65d2008" variableName="originalRequestPayload" />
+		<logger level="DEBUG" doc:name="Log Incoming Payload" doc:id="bbd16aae-39ec-4175-96f9-7eee5755f038" message="Transaction #[correlationId] - Incoming Payload: #[vars.originalRequestPayload]" />
+		<flow-ref doc:name="Invoke Access Token Flow" doc:id="01857e4a-5d1f-4ffc-b657-5b7b14cbdb19" name="mbz-authenticationFlow" />
+		<logger level="DEBUG" doc:name="Log Access Token" doc:id="1103041c-5b8c-4cef-a0fa-1c54de34abfd" message="Transaction #[correlationId] " />
+		<set-variable value="#[payload]" doc:name="Access Token" doc:id="edce1cae-74e6-4cfa-a167-3853c348fb4a" variableName="accessToken" />
+		<http:request method="POST" doc:name="Request" doc:id="51c2538e-4b05-4159-83a2-58f02d6e7a9d" config-ref="HTTP_Request_configuration" path="/api/v1/users/student">
+			<http:body ><![CDATA[#[vars.originalRequestPayload]]]></http:body>
+			<http:headers ><![CDATA[#[{
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " ++ vars.accessToken
+            }]]]></http:headers>
+		</http:request>
+		<logger level="INFO" doc:name="Log CarPro Response" doc:id="28fa94bd-6f7e-43e2-8193-d323fd31215c" message="Transaction #[correlationId] - Response from CarPro: #[payload]" />
+		<ee:transform doc:name="Transform Car Models Response" doc:id="2fee6a8e-c8f2-48f0-ae74-882fe82c2207" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload
+]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Log Final Output" doc:id="ee38da58-b225-48e6-9cce-cb540ac94f0b" message="Transaction #[correlationId] - Final Car Models response: #[payload]" />
+	</flow>
+</mule>

@@ -1,0 +1,30 @@
+#%RAML 1.0 Library
+usage: Provides mapping types defined in the MBZ business domain
+
+types:
+  #inspera sapi
+  User:
+    type: !include ./libaries/InsperaSAPI/userDT.raml
+
+  Test:
+    type: !include ./libaries/InsperaSAPI/testDT.raml
+
+  OrderExport:
+    type: !include ./libaries/InsperaSAPI/orderExportDT.raml
+
+  DeleteCandidateFromExam:
+    type: !include ./libaries/InsperaSAPI/deleteCandidateFromExamDT.raml
+
+  Authentication:
+     type: !include ./libaries/InsperaSAPI/authenticationDT.raml 
+
+
+  #zoom sapi
+
+  Meeting:
+    type: !include ./libaries/ZoomSAPI/meetingDT.raml   
+
+  #teams sapi
+
+  TeamsMeeting:
+    type: !include ./libaries/TeamsSAPI/meetingDT.raml   

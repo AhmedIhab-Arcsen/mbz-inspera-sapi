@@ -1,0 +1,29 @@
+%dw 2.0
+
+type auto_a032302b_81d3_451a_861f_14e24ca86155_Input_Attributes = {|
+  clientCertificate?: {|
+    publicKey?: {|  |}, 
+    "type"?: String, 
+    encoded?: Binary
+  |}, 
+  headers: {|
+    "x-correlation-id": String, 
+    "x-source-system"?: String
+  |}, 
+  listenerPath: String, 
+  method: String, 
+  queryParams: {|
+    isExternal: Boolean, 
+    externalSystem: String
+  |}, 
+  queryString: String, 
+  relativePath: String, 
+  remoteAddress: String, 
+  requestPath: String, 
+  requestUri: String, 
+  scheme: String, 
+  uriParams: {| testId: String |}, 
+  version: String, 
+  localAddress: String
+|}
+
