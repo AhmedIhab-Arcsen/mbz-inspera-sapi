@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+	xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd 
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+    <http:listener-config name="mbz-inspera-sapi-httpListenerConfig">
+        <http:listener-connection host="0.0.0.0" port="8081" />
+    </http:listener-config>
+    <apikit:config name="mbz-inspera-sapi-config" api="mbz-inspera-sapi.raml" outboundHeadersMapName="outboundHeaders" httpStatusVarName="httpStatus" />
+    <global-property doc:name="Global Property" doc:id="ba14d89b-4e17-42fd-9d4a-f9bfcad002b5" name="mule.env" value="DEVELOP" />
+    <configuration-properties doc:name="Configuration properties" doc:id="2788e322-8e7a-435e-b976-bff7caede24f" doc:description="Loading common properties " file="properties/common.properties" />
+    <configuration-properties doc:name="Configuration properties" doc:id="ca9d9e9c-f10c-4628-88e3-1aeac6acd348" doc:description="loading env configs" file="properties/mbz-mule-inspera-sapi-${mule.env}.properties" />
+    <global-property doc:name="Global Property" doc:id="f7e68ffe-ba05-45d7-8d54-0d32f0c3de88" name="mule.vault.key" value="passwordpassword" />
+    <!--<api-gateway:autodiscovery apiId="${api.id}" ignoreBasePath="true" doc:name="API Autodiscovery" doc:id="dceca0d1-dd49-4b36-9ec5-1ab39aff7396" flowRef="thb-salesforce-sapi-main" /> -->
+    <configuration doc:name="Configuration" doc:id="282a03cf-3ade-404d-b177-d3bbf5efc959" defaultErrorHandler-ref="globalError_Handler" />
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="f8e2166e-91a7-4cdd-9810-80d97ea6c784" file="properties/mbz-mule-inspera-sapi-${mule.env}.properties" key="${mule.vault.key}" />
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="1b9c3aa9-50bf-4a3a-a1e3-d9358f67f340" >
+		<http:request-connection protocol="HTTPS" host="mbzuai.inspera.com"/>
+	</http:request-config>
+</mule>

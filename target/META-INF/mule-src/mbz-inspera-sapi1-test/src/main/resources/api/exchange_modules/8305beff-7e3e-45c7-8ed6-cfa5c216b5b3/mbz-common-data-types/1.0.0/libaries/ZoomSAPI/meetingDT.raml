@@ -1,0 +1,166 @@
+#%RAML 1.0 DataType
+type: object
+properties:
+  agenda: string
+  default_password: boolean
+  duration: integer
+  password: string
+  pre_schedule: boolean
+  recurrence:
+    type: object
+    properties:
+      end_date_time: datetime
+      end_times: integer
+      monthly_day: integer
+      monthly_week: integer
+      monthly_week_day: integer
+      repeat_interval: integer
+      type: integer
+      weekly_days: string
+  schedule_for: string
+  settings:
+    type: object
+    properties:
+      additional_data_center_regions:
+        type: array
+        items: string
+      allow_multiple_devices: boolean
+      alternative_hosts: string
+      alternative_hosts_email_notification: boolean
+      approval_type: integer
+      approved_or_denied_countries_or_regions:
+        type: object
+        properties:
+          approved_list:
+            type: array
+            items: string
+          denied_list:
+            type: array
+            items: string
+          enable: boolean
+          method: string
+      audio: string
+      audio_conference_info: string
+      authentication_domains: string
+      authentication_exception:
+        type: array
+        items:
+          type: object
+          properties:
+            email: string
+            name: string
+      authentication_option: string
+      auto_recording: string
+      breakout_room:
+        type: object
+        properties:
+          enable: boolean
+          rooms:
+            type: array
+            items:
+              type: object
+              properties:
+                name: string
+                participants:
+                  type: array
+                  items: string
+      calendar_type: integer
+      close_registration: boolean
+      contact_email: string
+      contact_name: string
+      email_notification: boolean
+      encryption_type: string
+      focus_mode: boolean
+      global_dial_in_countries:
+        type: array
+        items: string
+      host_video: boolean
+      jbh_time: integer
+      join_before_host: boolean
+      question_and_answer:
+        type: object
+        properties:
+          enable: boolean
+          allow_submit_questions: boolean
+          allow_anonymous_questions: boolean
+          question_visibility: string
+          attendees_can_comment: boolean
+          attendees_can_upvote: boolean
+      language_interpretation:
+        type: object
+        properties:
+          enable: boolean
+          interpreters:
+            type: array
+            items:
+              type: object
+              properties:
+                email: string
+                interpreter_languages: string
+      sign_language_interpretation:
+        type: object
+        properties:
+          enable: boolean
+          interpreters:
+            type: array
+            items:
+              type: object
+              properties:
+                email: string
+                sign_language: string
+      meeting_authentication: boolean
+      meeting_invitees:
+        type: array
+        items:
+          type: object
+          properties:
+            email: string
+      mute_upon_entry: boolean
+      participant_video: boolean
+      private_meeting: boolean
+      registrants_confirmation_email: boolean
+      registrants_email_notification: boolean
+      registration_type: integer
+      show_share_button: boolean
+      use_pmi: boolean
+      waiting_room: boolean
+      watermark: boolean
+      host_save_video_order: boolean
+      alternative_host_update_polls: boolean
+      internal_meeting: boolean
+      continuous_meeting_chat:
+        type: object
+        properties:
+          enable: boolean
+          who_is_added: string
+      participant_focused_meeting: boolean
+      push_change_to_calendar: boolean
+      resources:
+        type: array
+        items:
+          type: object
+          properties:
+            resource_type: string
+            resource_id: string
+            permission_level: string
+      auto_start_meeting_summary: boolean
+      who_will_receive_summary: integer
+      auto_start_ai_companion_questions: boolean
+      who_can_ask_questions: integer
+      summary_template_id: string
+      device_testing: boolean
+      allow_host_control_participant_mute_state: boolean
+      disable_participant_video: boolean
+      email_in_attendee_report: boolean
+  start_time: datetime
+  template_id: string
+  timezone: string
+  topic: string
+  tracking_fields:
+    type: array
+    items:
+      type: object
+      properties:
+        field: string
+        value: string
+  type: integer

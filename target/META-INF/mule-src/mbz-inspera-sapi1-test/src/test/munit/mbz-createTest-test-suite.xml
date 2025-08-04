@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mbz-createTest-test-suite.xml" />
+	<munit:test name="mbz-createTest-test-suite-mbz-success" doc:id="669bc09b-b294-4145-86f7-cd067334be71" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="f2b611a7-b02a-40b5-bc32-63eff22c2d7f" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="3fb487dc-1832-4fa1-a116-ba1630d4e859" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/json --- { Id: '123' }]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<set-payload value='#[output application/json --- {&#10;  "externalTestId": "string",&#10;  "title": "demo",&#10;  "useShortPassword": true,&#10;  "startTime": "2025-07-22T10:37:02.409Z",&#10;  "endTime": "2025-07-22T10:37:02.413Z",&#10;  "primaryEndTime": "2025-07-22T10:37:02.413Z",&#10;  "testStartingWindowBeforeSec": 0,&#10;  "testStartingWindowAfterSec": 0,&#10;  "questionSetId": 0,&#10;  "sourceTemplateId": 0,&#10;  "keepCandidates": true,&#10;  "duration": 0,&#10;  "assessmentPathSettings": {&#10;    "isAssessmentPath": true,&#10;    "parentId": 0,&#10;    "gradingWeight": 0,&#10;    "shortDescription": "string"&#10;  },&#10;  "externalSystem": "string",&#10;  "authenticationSystem": "string",&#10;  "subjectCode": "string",&#10;  "versionCode": "string",&#10;  "evaluationType": "string",&#10;  "timeframeCode": "string",&#10;  "institution": "string",&#10;  "gradingDueDate": "2025-07-22T10:37:02.413Z",&#10;  "sessionId": "string",&#10;  "candidates": [&#10;    {&#10;      "candidateId": "string",&#10;      "externalId": "string",&#10;      "firstName": "string",&#10;      "lastName": "string",&#10;      "email": "string",&#10;      "roomName": "string",&#10;      "building": "string",&#10;      "extraTimeMinutes": 0,&#10;      "restrictedUntilDate": "2025-07-22T10:37:02.413Z",&#10;      "deliveryDeadline": "2025-07-22T10:37:02.413Z",&#10;      "individualStartTime": "2025-07-22T10:37:02.413Z",&#10;      "individualTestDuration": 0,&#10;      "committeeName": "string",&#10;      "removeRoomName": true,&#10;      "removeBuildingName": true,&#10;      "resultsSource": {&#10;        "userId": 0,&#10;        "assessmentRunId": 0&#10;      },&#10;      "candidateCanPauseAndResume": true,&#10;      "numberOfReplaysByCandidate": 0,&#10;      "metadata": [&#10;        {&#10;          "metadataId": 0,&#10;          "valueText": "string"&#10;        }&#10;      ],&#10;      "isHiddenFromCandidate": true,&#10;      "individualPrimaryEndTime": "2025-07-22T10:37:02.413Z"&#10;    }&#10;  ],&#10;  "contributors": [&#10;    {&#10;      "externalId": "string",&#10;      "firstName": "string",&#10;      "lastName": "string",&#10;      "email": "string",&#10;      "roomName": "string",&#10;      "buildingName": "string",&#10;      "sendNotification": true,&#10;      "committeesName": [&#10;        "string"&#10;      ],&#10;      "roles": [&#10;        "evaluate"&#10;      ]&#10;    }&#10;  ],&#10;  "committees": [&#10;    {&#10;      "name": "string",&#10;      "type": "string"&#10;    }&#10;  ],&#10;  "variant": "string",&#10;  "organizationalUnits": [&#10;    "string"&#10;  ]&#10;}]' doc:name="Set Payload" doc:id="6e0c5ddf-7c02-4e33-942c-55d3793b55b5" />
+			<flow-ref doc:name="Flow-ref to mbz-createTestFlow" doc:id="b884ce5d-02e4-497b-90a8-4213334504cc" name="mbz-createTestFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="65e419c6-c3c2-4e5f-9a9a-25183a885757" is="#[MunitTools::equalTo({&#10;				Id: '123'&#10;			})]" expression="#[payload]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="mbz-createTest-test-suite-mbz-failure" doc:id="10e87131-8bb9-4b7b-b432-c6ff38244644" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="35a54d2f-b91f-4a83-aca2-08afe03a7edb" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="3fb487dc-1832-4fa1-a116-ba1630d4e859" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="cedcd4f1-0a17-46e4-a0df-1357f2effc95">
+				<munit:attributes value="#[{ method : 'GET', queryParams : { offset : '0', limit : '-1'}}]" />
+			</munit:set-event>
+			<try doc:name="Try" doc:id="acaba495-6213-4994-a9c3-b90390becb46" >
+				<flow-ref doc:name="Flow-ref to mbz-createTestFlow" doc:id="3e8fff76-6a9a-4e4e-880a-adac01166019" name="mbz-createTestFlow" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="90e59ff1-dd9b-4cc0-baf2-24543b8681ad" >
+						<logger level="INFO" doc:name="Logger" doc:id="abf5b18a-1026-4d14-a600-ff4a5fb119d3" message="continue..." />
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="86ed60b4-e7a0-47dd-907f-292f4a92de78" expression="#[payload.error.errorCode]" is="#[MunitTools::equalTo('METHOD_NOT_ALLOWED')]" />
+		</munit:validation>
+	</munit:test>
+
+</mule>

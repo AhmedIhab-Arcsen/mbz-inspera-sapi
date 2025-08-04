@@ -1,0 +1,10 @@
+{
+  "error": {
+    "errorCode": "401",
+    "errorDateTime": "2020-01-01T10:00:00",
+    "errorMessage": "Unauthorized: No credentials are provided, or the provided credentials are refused.",
+    "errorDescription": "Help URL - https://eu1-status.mulesoft.com/",
+    "errorOriginalPayload": "{\"salutation\": \"ANFRA\",\"firstName\": \"Minnie\",\"lastName\": \"Mouse\"}",
+    "errorCorrelationId": "324a8ce0-bb91-11ea-985c-d46d6db2ac4c"
+  }
+}

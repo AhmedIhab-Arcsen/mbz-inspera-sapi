@@ -1,0 +1,6 @@
+#%RAML 1.0 Trait
+uses:
+  responseDefinitions: ../libraries/response-library.raml
+  
+description: <<itemDescription>>
+is: [ responseDefinitions.204-empty, responseDefinitions.400-fault,responseDefinitions.401-fault,responseDefinitions.404-fault,responseDefinitions.415-fault,responseDefinitions.429-fault,responseDefinitions.500-fault,responseDefinitions.503-fault ]

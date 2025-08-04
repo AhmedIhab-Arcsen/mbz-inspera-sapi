@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_a032302b_81d3_451a_861f_14e24ca86155_Output_Variables_externalSystem = Any
+

@@ -1,0 +1,12 @@
+#%RAML 1.0 Trait
+queryParameters: 
+  updatedSinceStartDate:
+    description: Using this query Parameter the method returns a list of <<itemType>> updated since the specified date.
+    required: false
+    type: datetime
+    example: "2019-01-08T14:40:00Z"
+  updatedSinceEndDate: 
+    description: This query Parameter must be used together with the 'updatedSinceStartDate' query parameter. The method returns a list of <<itemType>> updated since the specified start and end dates.
+    required: false
+    type: datetime
+    example: "2019-01-08T14:41:00Z"

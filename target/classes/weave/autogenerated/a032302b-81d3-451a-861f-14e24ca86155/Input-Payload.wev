@@ -1,0 +1,32 @@
+%dw 2.0
+
+type auto_a032302b_81d3_451a_861f_14e24ca86155_Input_Payload = {
+  candidates: Array<{    isHiddenFromCandidate: Boolean,     lastName: String,     extraTimeMinutes: Number,     metadata: Array<{      metadataId: Number,       valueText: String,       _?: Any    }>, 
+    removeBuildingName: Boolean, 
+    numberOfReplaysByCandidate: Number, 
+    externalId: String, 
+    candidateCanPauseAndResume: Boolean, 
+    roomName: String, 
+    building: String, 
+    deliveryDeadline: String, 
+    firstName: String, 
+    restrictedUntilDate: String, 
+    individualStartTime: String, 
+    individualTestDuration: Number, 
+    resultsSource: {
+      assessmentRunId: Number, 
+      userId: Number, 
+      _?: Any
+    }, 
+    removeRoomName: Boolean, 
+    individualPrimaryEndTime: String, 
+    committeeName: String, 
+    candidateId: String, 
+    email: String, 
+    _?: Any
+  }>, 
+  authenticationSystem: String, 
+  useShortPassword: Boolean, 
+  _?: Any
+}
+

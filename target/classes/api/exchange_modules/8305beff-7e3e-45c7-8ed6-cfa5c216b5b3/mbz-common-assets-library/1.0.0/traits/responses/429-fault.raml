@@ -1,0 +1,8 @@
+#%RAML 1.0 Trait
+    responses:
+      429:
+        description: This status code and error message will be returned in case if within a given duration, the client has made too many requests to the API - hence the rate limiting is applied
+        body:
+          application/json:
+            type: !include ../../datatypes/platformerror.raml
+            example: !include fault-examples/429.json

@@ -1,0 +1,12 @@
+#%RAML 1.0 Trait
+uses:
+  responseDefinitions: ../libraries/response-library.raml
+  
+description: <<fileDescription>>
+body:
+  multipart/form-data:
+    properties:
+      file: 
+        type: file
+        fileTypes: <<fileTypes>>
+is: [ responseDefinitions.201-item: {itemType: <<outputType>>, itemExample: <<outputExample>>}, responseDefinitions.400-fault,responseDefinitions.401-fault,responseDefinitions.404-fault,responseDefinitions.415-fault, responseDefinitions.500-fault,responseDefinitions.503-fault ]   

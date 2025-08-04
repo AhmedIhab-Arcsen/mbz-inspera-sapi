@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="mbz-fetchTestMetadataFlow" doc:id="083e49c2-7dc9-4757-aa51-9ef10b8c00c1" >
+		<set-variable value="#[payload]" doc:name="Set Original Request Payload" doc:id="bc769b0a-4b1c-4e50-815f-eb67d6488c38" variableName="originalRequestPayload" />
+		<set-variable value="#[attributes.uriParams.testId]" doc:name="Set testId" doc:id="cee95ee7-4f25-42eb-8d06-16e09af3a135" variableName="testId" />
+		<set-variable value="#[attributes.queryParams.isExternal]" doc:name="Set isExternal" doc:id="a6c47205-0fb4-44c3-81bc-a0f3fbccef56" variableName="isExternal" />
+		<set-variable value="#[attributes.queryParams.externalSystem]" doc:name="Set externalSystem" doc:id="052b718c-d80e-4c4b-b312-9e3cdc72f6f6" variableName="externalSystem" />
+		<logger level="DEBUG" doc:name="Log Incoming Payload" doc:id="560b3f14-265d-4fdb-87d1-c22efddb23c6" message="Transaction #[correlationId] - Incoming Payload: #[vars.originalRequestPayload]" />
+		<flow-ref doc:name="Invoke Access Token Flow" doc:id="b45bd086-947e-451e-ada7-65ee237a8365" name="mbz-authenticationFlow" />
+		<logger level="DEBUG" doc:name="Log Access Token" doc:id="7eac567a-9979-469c-9257-10f90cdf7420" message="Transaction #[correlationId] " />
+		<set-variable value="#[payload]" doc:name="Access Token" doc:id="a355a99a-a49b-492c-ac99-28a27f2e646b" variableName="accessToken" />
+		<http:request method="GET" doc:name="Request" doc:id="a8005181-923e-45fb-a72d-5d332bdf4bbc" config-ref="HTTP_Request_configuration" path="/api/v1/test/{testId}">
+			<http:body ><![CDATA[#[vars.originalRequestPayload]]]></http:body>
+			<http:headers ><![CDATA[#[{
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " ++ vars.accessToken
+            }]]]></http:headers>
+			<http:uri-params ><![CDATA[#[{
+	"testId" : vars.testId
+}]]]></http:uri-params>
+			<http:query-params ><![CDATA[#[{
+  isExternal: vars.isExternal,
+  externalSystem: vars.externalSystem
+}]]]></http:query-params>
+		</http:request>
+		<logger level="INFO" doc:name="Log CarPro Response" doc:id="579249a1-ccfe-412e-8444-ee7398d3f4d5" message="Transaction #[correlationId] - Response from CarPro: #[payload]" />
+		<ee:transform doc:name="Transform Car Models Response" doc:id="a2010c71-2a01-484a-a527-1a821ec58e99" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload
+]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Log Final Output" doc:id="d051ef42-5ae0-40fb-ba53-441b1c879671" message="Transaction #[correlationId] - Final Car Models response: #[payload]" />
+	</flow>
+</mule>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation=" http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd  http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd  http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+    <http:request-config name="HTTP_Request_configuration1" doc:name="HTTP Request configuration" doc:id="9ffb1eff-7f06-4e79-ab55-bc8fe01a778d" basePath="/insperalearning-prod.s3.eu-west-1.amazonaws.com/marks_exports/mbzuai/">
+        <http:request-connection protocol="HTTPS" />
+    </http:request-config>
+    <flow name="mbz-inspera-sapi-main">
+        <http:listener config-ref="mbz-inspera-sapi-httpListenerConfig" path="/api/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <!-- [STUDIO:"Flow Reference"]<flow-ref doc:name="Flow Reference" doc:id="c4a0bac3-aae6-4216-908f-f15bbc1ca0bb" name="common-init-subflow"/> [STUDIO] -->
+        <apikit:router config-ref="mbz-inspera-sapi-config" />
+        <error-handler>
+            <on-error-propagate type="APIKIT:BAD_REQUEST">
+                <ee:transform doc:name="Transform Message">
+                    <ee:message>
+                        <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{message: "Bad request"}]]></ee:set-payload>
+                    </ee:message>
+                    <ee:variables>
+                        <ee:set-variable variableName="httpStatus">400</ee:set-variable>
+                    </ee:variables>
+                </ee:transform>
+            </on-error-propagate>
+            <on-error-propagate type="APIKIT:NOT_FOUND">
+                <ee:transform doc:name="Transform Message">
+                    <ee:message>
+                        <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{message: "Resource not found"}]]></ee:set-payload>
+                    </ee:message>
+                    <ee:variables>
+                        <ee:set-variable variableName="httpStatus">404</ee:set-variable>
+                    </ee:variables>
+                </ee:transform>
+            </on-error-propagate>
+            <on-error-propagate type="APIKIT:METHOD_NOT_ALLOWED">
+                <ee:transform doc:name="Transform Message">
+                    <ee:message>
+                        <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{message: "Method not allowed"}]]></ee:set-payload>
+                    </ee:message>
+                    <ee:variables>
+                        <ee:set-variable variableName="httpStatus">405</ee:set-variable>
+                    </ee:variables>
+                </ee:transform>
+            </on-error-propagate>
+            <on-error-propagate type="APIKIT:NOT_ACCEPTABLE">
+                <ee:transform doc:name="Transform Message">
+                    <ee:message>
+                        <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{message: "Not acceptable"}]]></ee:set-payload>
+                    </ee:message>
+                    <ee:variables>
+                        <ee:set-variable variableName="httpStatus">406</ee:set-variable>
+                    </ee:variables>
+                </ee:transform>
+            </on-error-propagate>
+            <on-error-propagate type="APIKIT:UNSUPPORTED_MEDIA_TYPE">
+                <ee:transform doc:name="Transform Message">
+                    <ee:message>
+                        <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{message: "Unsupported media type"}]]></ee:set-payload>
+                    </ee:message>
+                    <ee:variables>
+                        <ee:set-variable variableName="httpStatus">415</ee:set-variable>
+                    </ee:variables>
+                </ee:transform>
+            </on-error-propagate>
+            <on-error-propagate type="APIKIT:NOT_IMPLEMENTED">
+                <ee:transform doc:name="Transform Message">
+                    <ee:message>
+                        <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{message: "Not Implemented"}]]></ee:set-payload>
+                    </ee:message>
+                    <ee:variables>
+                        <ee:set-variable variableName="httpStatus">501</ee:set-variable>
+                    </ee:variables>
+                </ee:transform>
+            </on-error-propagate>
+        </error-handler>
+    </flow>
+    <!-- [STUDIO:"mbz-inspera-sapi-console"]<flow name="mbz-inspera-sapi-console">
+        <http:listener config-ref="mbz-inspera-sapi-httpListenerConfig" path="/console/*">
+            <http:response statusCode="#[vars.httpStatus default 200&#93;">
+                <http:headers>#[vars.outboundHeaders default {}&#93;</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500&#93;">
+                <http:body>#[payload&#93;</http:body>
+                <http:headers>#[vars.outboundHeaders default {}&#93;</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:console config-ref="mbz-inspera-sapi-config" />
+        <error-handler>
+            <on-error-propagate type="APIKIT:NOT_FOUND">
+                <ee:transform doc:name="Transform Message">
+                    <ee:message>
+                        <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+{message: "Resource not found"}&#93;&#93;></ee:set-payload>
+                    </ee:message>
+                    <ee:variables>
+                        <ee:set-variable variableName="httpStatus">404</ee:set-variable>
+                    </ee:variables>
+                </ee:transform>
+            </on-error-propagate>
+        </error-handler>
+    </flow> [STUDIO] -->
+    <flow name="delete:\DeleteCandidateFromExam\(testId):application\json:mbz-inspera-sapi-config">
+        <set-variable value="DELETE - Delete candidate from exam flow" doc:name="Set flowName" doc:id="12cd886c-ca2a-4c56-9372-54ca0bc90cbd" variableName="flowName" />
+        <logger level="INFO" doc:name="Flow Start" doc:id="4dc5e3e7-0aca-42f8-a7b9-2fecc442fd13" message="#[vars.flowName ++ ' - Start']" />
+        <flow-ref doc:name="Flow Reference" doc:id="4fd364e9-4b21-4f0d-ba5b-882d00752440" name="mbz-DeleteCandidateFromExamFlow" />
+        <ee:transform doc:name="Transform Message1" doc:id="0acd703f-81ec-447a-8175-22d391cec109">
+            <ee:variables>
+                <ee:set-variable variableName="jobId"><![CDATA[attributes.uriParams.'jobId']]></ee:set-variable>
+            </ee:variables>
+        </ee:transform>
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+	output application/json
+	---
+	payload]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+        <logger level="INFO" doc:name="Flow End" doc:id="18d08eab-cd63-4bac-9c84-0b35900742c6" message="#[vars.flowName ++ ' - End']" />
+    </flow>
+    <flow name="get:\ExportStatus\(jobId):mbz-inspera-sapi-config">
+        <set-variable value="GET - export status" doc:name="Set flowName" doc:id="4d47ebaa-2231-4f4d-af4f-0d9d0490c163" variableName="flowName" />
+        <logger level="INFO" doc:name="Flow Start" doc:id="37875f08-a189-4596-979c-b403bb4bc255" message="#[vars.flowName ++ ' - Start']" />
+        <flow-ref doc:name="Flow Reference" doc:id="ea7a5acf-42c2-4f93-9dd2-17acff9f48e5" name="mbz-fetchExportStatusFlow" />
+        <ee:transform doc:name="Transform Message">
+            <ee:variables>
+                <ee:set-variable variableName="jobId">attributes.uriParams.'jobId'</ee:set-variable>
+            </ee:variables>
+        </ee:transform>
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+	output application/json
+	---
+	payload]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+        <logger level="INFO" doc:name="Flow End" doc:id="ff56e58e-2c10-4cfc-8f1d-3257eb1f72fc" message="#[vars.flowName ++ ' - End']" />
+        <set-variable value="#[output application/json&#xA;---&#xA;payload.exportInfo.signedResponseUrl]" doc:name="Callback URL" doc:id="32f3cc75-e2c6-459a-90d5-24c72b5160a0" variableName="callbackUrl" />
+        <!-- [STUDIO:"Transform Message"]<ee:transform doc:name="Transform Message" doc:id="62966b46-7237-47c6-b1bf-02a548180f39" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+&#45;&#45;-
+(vars.callbackUrl splitBy "/mbzuai/")[1&#93; splitBy "?"[0&#93;
+&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform> [STUDIO] -->
+        <set-variable value="#[payload]" doc:name="Set Variable" doc:id="7f8a3708-846f-4c8d-9dd2-ef8c86ea265a" variableName="path" />
+        <ee:transform doc:name="Transform Message" doc:id="e2e5c46b-5f33-4381-bc81-75c158d05ccf">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/java
+---
+(vars.callbackUrl splitBy "mbzuai")[1]]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+        <set-variable value="#[payload]" doc:name="Set Variable" doc:id="f92866bb-9c00-4a40-a847-6d586691ea69" variableName="query" />
+        <http:request method="GET" doc:name="Request" doc:id="04ad8cb7-472f-441e-a769-ba8b32695300" config-ref="HTTP_Request_configuration1" url="#[vars.callbackUrl]" />
+    </flow>
+    <flow name="get:\TestMetadata\(testId):mbz-inspera-sapi-config">
+        <set-variable value="GET - test metadata" doc:name="Set flowName" doc:id="be2dda0a-e85c-4efe-8399-66f5461e5649" variableName="flowName" />
+        <logger level="INFO" doc:name="Flow Start" doc:id="ef1cacfe-288b-4c8c-b61a-78ba53c294ba" message="#[vars.flowName ++ ' - Start']" />
+        <flow-ref doc:name="Flow Reference" doc:id="216e1e45-c0ba-4ba4-971d-eee5787eac8d" name="mbz-fetchTestMetadataFlow" />
+        <ee:transform doc:name="Transform Message">
+            <ee:variables>
+                <ee:set-variable variableName="testId">attributes.uriParams.'testId'</ee:set-variable>
+            </ee:variables>
+        </ee:transform>
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+	output application/json
+	---
+	payload]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+        <logger level="INFO" doc:name="Flow End" doc:id="b0e086b3-13e3-41a7-9ac9-661abf76814c" message="#[vars.flowName ++ ' - End']" />
+    </flow>
+    <flow name="get:\health-check:mbz-inspera-sapi-config">
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  status: "ok"
+} as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+    <flow name="post:\Authentication:application\x-www-form-urlencoded:mbz-inspera-sapi-config">
+        <set-variable value="POST - Authentication" doc:name="Set flowName" doc:id="71db93f1-4dfa-40ba-b5f9-37f3095a3c5b" variableName="flowName" />
+        <logger level="INFO" doc:name="Flow Start" doc:id="bc79d51f-7125-4efd-96f1-b6fb1bd0b94f" message="#[vars.flowName ++ ' - Start']" />
+        <flow-ref doc:name="Flow Reference" doc:id="701d360d-028c-4c14-a70f-208cefd63004" name="mbz-authenticationFlow" />
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+	output application/json
+	---
+	payload]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+        <logger level="INFO" doc:name="Flow End" doc:id="eecf8721-e214-4c91-91a1-e0fe74c7c4b5" message="#[vars.flowName ++ ' - End']" />
+    </flow>
+    <flow name="post:\OrderExport:application\json:mbz-inspera-sapi-config">
+        <set-variable value="POST - order export" doc:name="Set flowName" doc:id="fda01c83-19b4-41b2-b488-fecd39fa2808" variableName="flowName" />
+        <logger level="INFO" doc:name="Flow Start" doc:id="ef5cfb93-7364-4722-a83e-c8f5e35ab64d" message="#[vars.flowName ++ ' - Start']" />
+        <flow-ref doc:name="Flow Reference" doc:id="beddc084-5856-4069-a25c-871c8cbd3baa" name="mbz-orderExportFlow" />
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+	output application/json
+	---
+	payload]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+        <logger level="INFO" doc:name="Flow End" doc:id="c657cc55-cfc7-48d3-8f19-0fc1cdd2cb2b" message="#[vars.flowName ++ ' - End']" />
+    </flow>
+    <flow name="post:\Test:application\json:mbz-inspera-sapi-config">
+        <set-variable value="POST - test" doc:name="Set flowName" doc:id="360af224-f962-4f68-980c-cc3ce74693bf" variableName="flowName" />
+        <logger level="INFO" doc:name="Flow Start" doc:id="f50699bf-9034-4362-acff-f96317296452" message="#[vars.flowName ++ ' - Start']" />
+        <flow-ref doc:name="Flow Reference" doc:id="cf89411d-5f08-4a07-94f6-a30191010f72" name="mbz-createTestFlow" />
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+	output application/json
+	---
+	payload]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+        <logger level="INFO" doc:name="Flow End" doc:id="634ddeb4-b9b2-4863-940f-1e4625bdd196" message="#[vars.flowName ++ ' - End']" />
+    </flow>
+    <flow name="post:\User:application\json:mbz-inspera-sapi-config">
+        <set-variable value="POST - User" doc:name="Set flowName" doc:id="2fa0fe02-bbad-4860-a73c-73b5a74bb6fb" variableName="flowName" />
+        <logger level="INFO" doc:name="Flow Start" doc:id="2a252ac8-56a1-46f1-aae8-737f379439d1" message="#[vars.flowName ++ ' - Start']" />
+        <flow-ref doc:name="Flow Reference" doc:id="032ff58f-6938-4753-b683-fa6a76dd7032" name="mbz-userFlow" />
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+	output application/json
+	---
+	payload]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+        <logger level="INFO" doc:name="Flow End" doc:id="dd643235-c93e-480a-b16b-e83f822b9ab8" message="#[vars.flowName ++ ' - End']" />
+    </flow>
+</mule>

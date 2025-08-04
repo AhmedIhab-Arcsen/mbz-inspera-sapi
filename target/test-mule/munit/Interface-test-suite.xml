@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="Interface-test-suite.xml" />
+	<munit:test name="Interface-test-suite-post:\Test:application\json:mbz-inspera-sapi-configTest" doc:id="2cfaea2a-4be2-4274-b5f1-af4b25d981b6" description="Test">
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post:\Test:application\json:mbz-inspera-sapi-config" doc:id="c88d9741-c1b9-4083-b6c6-8f6effefdc70" name="post:\Test:application\json:mbz-inspera-sapi-config"/>
+		</munit:execution>
+	</munit:test>
+
+</mule>

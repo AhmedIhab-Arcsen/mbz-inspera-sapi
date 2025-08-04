@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<flow name="mbz-authenticationFlow" doc:id="ca772d94-88ab-40f8-9ca9-bbba386fb826" >
+		<set-variable value="${token.code}" doc:name="Set code" doc:id="80bf6500-cba3-4faa-b812-656f89f4685b" variableName="code"/>
+		<set-variable value="${token.grant_type}" doc:name="Set grant type" doc:id="9ceb2a35-1e55-4b55-83a6-71464628fe41" variableName="grant_type"/>
+		<set-variable value="${token.client_id}" doc:name="Set client_id" doc:id="087d818b-b6ef-4d54-a551-322a74cc94c4" variableName="client_id"/>
+		<logger level="INFO" doc:name="Logger" doc:id="8b642ea2-0aed-47d5-9280-2cbb3861233d" message="Calling inspera to fetch Access Token" />
+		<http:request method="POST" doc:name="Request" doc:id="60187f7a-bb28-4232-b15a-ef34f7f780c6" path="/api/authenticate/token/" config-ref="HTTP_Request_configuration">
+			<http:body ><![CDATA[#[%dw 2.0
+output application/x-www-form-urlencoded
+---
+{
+  code: vars.code,
+  grant_type: vars.grant_type,
+  client_id: vars.client_id
+}]]]></http:body>
+		</http:request>
+		<logger level="INFO" doc:name="log Access Token" doc:id="94832597-4262-471e-b824-67806d2b364e" message="Access Token Response: #[payload]" />
+		<set-payload value="#[payload.access_token]" doc:name="Return Access Token" doc:id="268f6954-0b5b-46d6-9f21-0ee16ad7fdf2" />
+	</flow>
+</mule>
